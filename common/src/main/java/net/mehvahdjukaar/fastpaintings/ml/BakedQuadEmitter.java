@@ -25,7 +25,7 @@ public class BakedQuadEmitter extends QuadEmitter {
         Transparency transparency = this.forceTranslucent ? Transparency.TRANSLUCENT : this.sprite.transparency();
         // vanilla keeps ambient occlusion on the part, not the quad, so it is not passed here
         var material = BakedQuad.MaterialInfo.of(new Material.Baked(this.sprite, this.forceTranslucent),
-                transparency, this.tintIndex, this.shade, this.lightEmission);
+                transparency, this.tintIndex, this.shadeDirection, this.lightEmission);
         this.byCullFace.apply(this.cullFace).add(new BakedQuad(
                 new Vector3f(this.positions[0]), new Vector3f(this.positions[1]),
                 new Vector3f(this.positions[2]), new Vector3f(this.positions[3]),

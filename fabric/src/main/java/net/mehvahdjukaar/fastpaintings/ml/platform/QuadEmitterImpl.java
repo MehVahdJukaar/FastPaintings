@@ -25,9 +25,8 @@ public class QuadEmitterImpl extends QuadEmitter {
         this.target.nominalFace(this.lightFace);
         this.target.cullFace(this.cullFace);
         this.target.tintIndex(this.tintIndex);
-        this.target.diffuseShade(this.shade);
+        this.target.shadeDirectionOverride(this.shadeDirection);
         this.target.ambientOcclusion(this.ambientOcclusion ? TriState.DEFAULT : TriState.FALSE);
-        // bakes the 0 to 1 uvs onto the sprite, so it has to come after them
         this.target.materialBake(new Material.Baked(this.sprite, this.forceTranslucent), MutableQuadView.BAKE_NORMALIZED);
         if (this.lightEmission > 0) {
             this.target.minLightmap(LightCoordsUtil.pack(this.lightEmission, this.lightEmission));

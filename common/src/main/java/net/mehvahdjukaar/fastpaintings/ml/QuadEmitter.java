@@ -41,7 +41,8 @@ public abstract class QuadEmitter {
     protected Matrix4f transform = null;
     protected int tintIndex = -1;
     protected int lightEmission = 0;
-    protected boolean shade = true;
+    @Nullable
+    protected Direction shadeDirection = null;
     protected boolean ambientOcclusion = true;
     protected boolean forceTranslucent = false;
 
@@ -145,8 +146,8 @@ public abstract class QuadEmitter {
         return this;
     }
 
-    public final QuadEmitter shade(boolean shade) {
-        this.shade = shade;
+    public final QuadEmitter shadeDirection(@Nullable Direction shadeDirection) {
+        this.shadeDirection = shadeDirection;
         return this;
     }
 
@@ -192,7 +193,7 @@ public abstract class QuadEmitter {
         BakedQuad.MaterialInfo info = quad.materialInfo();
         this.sprite = info.sprite();
         this.tintIndex = info.tintIndex();
-        this.shade = info.shade();
+        this.shadeDirection = info.shadeDirectionOverride();
         this.lightEmission = info.lightEmission();
         this.forceTranslucent = info.layer().translucent();
         this.lightFace = quad.direction();
@@ -225,7 +226,7 @@ public abstract class QuadEmitter {
         this.transform = null;
         this.tintIndex = -1;
         this.lightEmission = 0;
-        this.shade = true;
+        this.shadeDirection = null;
         this.ambientOcclusion = true;
         this.forceTranslucent = false;
         return this;
@@ -288,6 +289,11 @@ public abstract class QuadEmitter {
 
         @Override
         public VertexConsumer setUv1(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public VertexConsumer setUv3(float u, float v) {
             return this;
         }
 

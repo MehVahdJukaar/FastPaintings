@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.mehvahdjukaar.fastpaintings.PaintingBlock;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.decoration.painting.Painting;
 import net.minecraft.world.item.HangingEntityItem;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +21,7 @@ public class PaintingItemMixin {
             value = "INVOKE"))
     public boolean fastPaintings$convertImmediately(Level instance, Entity entity, Operation<Boolean> original,
                                                     @Local ItemStack stack) {
-        if (entity.getType() == EntityType.PAINTING) {
+        if (entity.getType() == EntityTypes.PAINTING) {
             if (PaintingBlock.tryConverting((Painting) entity, stack)) {
                 return true;
             }

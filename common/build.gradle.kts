@@ -3,7 +3,7 @@ plugins {
 }
 
 common {
-    neoformVersion = "26.1.2-1"
+    neoformVersion = providers.gradleProperty("neoform_version").get()
     accessWidener()
 }
 

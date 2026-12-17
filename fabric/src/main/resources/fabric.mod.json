@@ -26,6 +26,6 @@
   ],
   "depends": {
     "fabric-api": "*",
-    "minecraft": "=${minecraft_version}"
+    "minecraft": ">=26.3 <26.4"
   }
 }

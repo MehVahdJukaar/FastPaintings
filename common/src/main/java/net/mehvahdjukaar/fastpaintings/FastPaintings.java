@@ -35,7 +35,7 @@ public class FastPaintings {
     public static final Supplier<PaintingBlock> PAINTING_BLOCK = PlatStuff.register(
             res("painting"),
             () -> new PaintingBlock(BlockBehaviour.Properties.of()
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
                     .mapColor(MapColor.NONE)
                     .noOcclusion()
                     .instabreak()

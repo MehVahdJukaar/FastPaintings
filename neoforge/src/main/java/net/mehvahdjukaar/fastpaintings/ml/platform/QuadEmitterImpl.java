@@ -30,7 +30,7 @@ public class QuadEmitterImpl extends QuadEmitter {
             if (this.hasNormals) this.quad.setNormal(i, this.normals[i]);
         }
         this.quad.setTintIndex(this.tintIndex)
-                .setShade(this.shade)
+                .setShadeOverride(this.shadeDirection)
                 .setLightEmission(this.lightEmission)
                 .setAmbientOcclusion(this.ambientOcclusion);
         this.byCullFace.apply(this.cullFace).add(this.quad.toBakedQuad());

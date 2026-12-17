@@ -30,7 +30,7 @@ issueTrackerURL = "${mod_github}/issues"
 [[dependencies.${mod_id}]]
     modId = "minecraft"
     type = "required"
-    versionRange = "[${minecraft_version}]"
+    versionRange = "[26.3,26.4)"
     ordering = "NONE"
     side = "BOTH"
 
