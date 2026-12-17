@@ -1,11 +1,9 @@
 package net.mehvahdjukaar.fastpaintings;
 
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
-import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
-import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigBuilder;
-import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigType;
-import net.mehvahdjukaar.moonlight.api.platform.configs.ModConfigHolder;
+import net.mehvahdjukaar.fastpaintings.ml.PlatStuff;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -23,7 +21,7 @@ public class FastPaintings {
     public static final Logger LOGGER = LogManager.getLogger("Fast Paintings");
 
     public static final Supplier<NBTDropMode> SPECIAL_DROP;
-    public static final ModConfigHolder CONFIG;
+    //public static final ModConfigHolder CONFIG;
 
     public static Identifier res(String name) {
         return Identifier.fromNamespaceAndPath(MOD_ID, name);
@@ -34,25 +32,28 @@ public class FastPaintings {
             SoundEvents.PAINTING_PLACE, SoundEvents.WOOD_HIT,
             SoundEvents.WOOD_FALL);
 
-    public static final Supplier<PaintingBlock> PAINTING_BLOCK = RegHelper.registerBlock(
+    public static final Supplier<PaintingBlock> PAINTING_BLOCK = PlatStuff.register(
             res("painting"),
-            PaintingBlock::new,
-            BlockBehaviour.Properties.of()
+            () -> new PaintingBlock(BlockBehaviour.Properties.of()
                     .pushReaction(PushReaction.DESTROY)
                     .mapColor(MapColor.NONE)
                     .noOcclusion()
                     .instabreak()
                     .sound(PAINTING)
+                    .setId(ResourceKey.create(Registries.BLOCK, res("painting")))),
+            Registries.BLOCK
     );
 
-    public static final Supplier<BlockEntityType<PaintingBlockEntity>> PAINTING_TILE = RegHelper.registerBlockEntityType(
+
+    public static final Supplier<BlockEntityType<PaintingBlockEntity>> PAINTING_TILE = PlatStuff.register(
             res("painting"),
-            PaintingBlockEntity::new,
-            PAINTING_BLOCK
+            () -> PlatStuff.newBlockEntityType(PaintingBlockEntity::new, PAINTING_BLOCK.get()),
+            Registries.BLOCK_ENTITY_TYPE
     );
 
 
     static {
+        /*
         ConfigBuilder builder = ConfigBuilder.create(MOD_ID, ConfigType.COMMON);
         builder.push("general");
         SPECIAL_DROP = PlatHelper.isModLoaded("easel_does_it") ? () -> NBTDropMode.ALWAYS :
@@ -61,6 +62,8 @@ public class FastPaintings {
         builder.pop();
 
         CONFIG = builder.build();
+        */
+        SPECIAL_DROP = PlatStuff.isModLoaded("easel_does_it") ? (() -> NBTDropMode.ALWAYS) : (() -> NBTDropMode.OFF);
     }
 
 

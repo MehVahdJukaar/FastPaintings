@@ -2,10 +2,11 @@
   "minVersion": "0.8",
   "required": true,
   "compatibilityLevel": "JAVA_21",
-  "package": "net.mehvahdjukaar.fastpaintings.mixins.neoforge",
+  "package": "net.mehvahdjukaar.fastpaintings.ml.mixins",
   "mixins": [
   ],
   "client": [
+    "SelfExtraModelDataProvider"
   ],
   "injectors": {
     "defaultRequire": 1

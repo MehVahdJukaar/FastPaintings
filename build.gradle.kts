@@ -41,16 +41,6 @@ subprojects {
         maven {
             nexus()
         }
-        curseforge {
-            dependencies {
-                required("selene")
-            }
-        }
-        modrinth {
-            dependencies {
-                required("moonlight")
-            }
-        }
 
         forEach {
             changelog = rootProject.file("changelog.md").readText()
@@ -64,7 +54,6 @@ subprojects {
 
 
     repositories {
-        // Standard repositories
         mavenLocal()
         mavenCentral()
 

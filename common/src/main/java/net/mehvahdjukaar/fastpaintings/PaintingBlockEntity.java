@@ -1,9 +1,9 @@
 package net.mehvahdjukaar.fastpaintings;
 
-import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
-import net.mehvahdjukaar.moonlight.api.client.model.IExtraModelDataProvider;
-import net.mehvahdjukaar.moonlight.api.client.model.ModelDataKey;
-import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.fastpaintings.ml.PlatStuff;
+import net.mehvahdjukaar.fastpaintings.ml.ExtraModelData;
+import net.mehvahdjukaar.fastpaintings.ml.IExtraModelDataProvider;
+import net.mehvahdjukaar.fastpaintings.ml.ModelDataKey;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -33,7 +33,7 @@ public class PaintingBlockEntity extends BlockEntity implements IExtraModelDataP
 
     public PaintingBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(FastPaintings.PAINTING_TILE.get(), blockPos, blockState);
-        this.variant = VariantUtils.getDefaultOrAny(Utils.hackyGetRegistryAccess(), PaintingVariants.KEBAB);
+        this.variant = VariantUtils.getDefaultOrAny(PlatStuff.getRegistryAccess(), PaintingVariants.KEBAB);
         Item.BY_BLOCK.put(FastPaintings.PAINTING_BLOCK.get(), Items.PAINTING);
     }
 

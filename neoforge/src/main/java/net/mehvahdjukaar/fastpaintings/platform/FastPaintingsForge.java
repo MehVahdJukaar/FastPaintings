@@ -2,7 +2,8 @@ package net.mehvahdjukaar.fastpaintings.platform;
 
 import net.mehvahdjukaar.fastpaintings.FastPaintings;
 import net.mehvahdjukaar.fastpaintings.FastPaintingsClient;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.fastpaintings.ml.PlatStuff;
+import net.mehvahdjukaar.fastpaintings.ml.platform.PlatStuffImpl;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
@@ -16,8 +17,9 @@ public class FastPaintingsForge {
 
 
     public FastPaintingsForge(IEventBus busEvent) {
+        PlatStuffImpl.init(busEvent);
         FastPaintings.init();
-        if (PlatHelper.getPhysicalSide().isClient()) {
+        if (PlatStuff.isClient()) {
             FastPaintingsClient.init();
         }
     }

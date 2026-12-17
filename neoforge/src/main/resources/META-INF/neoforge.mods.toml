@@ -34,10 +34,3 @@ issueTrackerURL = "${mod_github}/issues"
     ordering = "NONE"
     side = "BOTH"
 
-[[dependencies.${mod_id}]]
-    modId = "moonlight"
-    type = "required"
-    referralUrl = "https://www.curseforge.com/minecraft/mc-mods/selene"
-    versionRange = "*"
-    ordering = "NONE"
-    side = "BOTH"

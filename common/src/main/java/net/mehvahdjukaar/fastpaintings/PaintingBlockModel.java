@@ -1,13 +1,13 @@
 package net.mehvahdjukaar.fastpaintings;
 
+import net.mehvahdjukaar.fastpaintings.ml.PlatStuff;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.mehvahdjukaar.moonlight.api.client.model.CustomBlockModel;
-import net.mehvahdjukaar.moonlight.api.client.model.CustomUnbakedModel;
-import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
-import net.mehvahdjukaar.moonlight.api.client.model.QuadEmitter;
-import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
+import net.mehvahdjukaar.fastpaintings.ml.CustomBlockModel;
+import net.mehvahdjukaar.fastpaintings.ml.CustomUnbakedModel;
+import net.mehvahdjukaar.fastpaintings.ml.ExtraModelData;
+import net.mehvahdjukaar.fastpaintings.ml.QuadEmitter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -101,7 +101,7 @@ public class PaintingBlockModel implements CustomBlockModel {
                                   int paintingW, int paintingH, int rightOffset, int downOffset) {
         if (model == null) return;
         List<BlockStateModelPart> parts = new ArrayList<>();
-        ClientHelper.collectModelParts(model, level, pos, state, random, parts);
+        PlatStuff.collectModelParts(model, level, pos, state, random, parts);
         for (BlockStateModelPart part : parts) {
             for (Direction dir : Direction.values()) {
                 emitter.cullFace(dir);
