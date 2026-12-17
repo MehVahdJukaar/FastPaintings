@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.fastpaintings.ml.platform;
 
+import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.fastpaintings.FastPaintings;
 import net.mehvahdjukaar.fastpaintings.ml.PlatStuff;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -19,7 +20,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
+import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
@@ -72,8 +74,10 @@ public class PlatStuffImpl {
     }
 
     public static void addBlockModelRegistration(Consumer<PlatStuff.BlockModelEvent> eventListener) {
-        modBus.addListener((Consumer<RegisterBlockStateModels>) event ->
-                eventListener.accept((id, codec) -> event.registerModel(id, CustomUnbakedModelWrapper.wrap(codec))));
+        DeferredRegister<MapCodec<? extends CustomUnbakedBlockStateModel>> registry =
+                DeferredRegister.create(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE, FastPaintings.MOD_ID);
+        registry.register(modBus);
+        eventListener.accept((id, codec) -> registry.register(id.getPath(), () -> CustomUnbakedModelWrapper.wrap(codec)));
     }
 
     public static void collectModelParts(BlockStateModel model, @Nullable BlockAndTintGetter level,

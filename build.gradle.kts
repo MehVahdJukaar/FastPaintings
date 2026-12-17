@@ -1,3 +1,13 @@
+buildscript {
+    repositories {
+        maven("https://maven.fabricmc.net/")
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath("net.fabricmc:fabric-loom:1.20.1")
+    }
+}
+
 plugins {
     id("com.possible-triangle.core") version "1.4.265"
     id("com.possible-triangle.common") version "1.4.265" apply false

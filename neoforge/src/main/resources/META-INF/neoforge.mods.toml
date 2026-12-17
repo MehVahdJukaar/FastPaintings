@@ -13,7 +13,7 @@ issueTrackerURL = "${mod_github}/issues"
     modId = "${mod_id}"
     version = "${mod_version}"
     displayName = "${mod_name}"
-    logoFile = "icon.png"
+    iconFile = "icon.png"
     authors = "${mod_authors}"
     credits = "${mod_credits}"
     description = '''${mod_description}'''
@@ -30,7 +30,7 @@ issueTrackerURL = "${mod_github}/issues"
 [[dependencies.${mod_id}]]
     modId = "minecraft"
     type = "required"
-    versionRange = "[26.3,26.4)"
+    versionRange = "[26.4,26.5)"
     ordering = "NONE"
     side = "BOTH"
 

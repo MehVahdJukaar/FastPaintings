@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:entity.painting.break",
+  "step_sound": "minecraft:block.grass.step",
+  "place_sound": "minecraft:entity.painting.place",
+  "hit_sound": "minecraft:block.wood.hit",
+  "fall_sound": "minecraft:block.wood.fall"
+}

@@ -4,8 +4,7 @@ import net.mehvahdjukaar.fastpaintings.ml.PlatStuff;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -27,10 +26,7 @@ public class FastPaintings {
         return Identifier.fromNamespaceAndPath(MOD_ID, name);
     }
 
-    public static final SoundType PAINTING = new SoundType(1.0F, 1.0F,
-            SoundEvents.PAINTING_BREAK, SoundEvents.GRASS_STEP,
-            SoundEvents.PAINTING_PLACE, SoundEvents.WOOD_HIT,
-            SoundEvents.WOOD_FALL);
+    public static final ResourceKey<BlockSoundSet> PAINTING = ResourceKey.create(Registries.BLOCK_SOUND_SET, res("painting"));
 
     public static final Supplier<PaintingBlock> PAINTING_BLOCK = PlatStuff.register(
             res("painting"),
