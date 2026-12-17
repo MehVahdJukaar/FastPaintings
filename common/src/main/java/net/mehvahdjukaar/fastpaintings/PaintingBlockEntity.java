@@ -63,6 +63,7 @@ public class PaintingBlockEntity extends BlockEntity implements IExtraModelDataP
     public void setVariant(Holder<PaintingVariant> variant) {
         this.variant = variant;
         this.setChanged();
+        if (level != null && level.isClientSide) this.requestModelReload();
     }
 
     public void setPlacedWithNbt(boolean bool) {

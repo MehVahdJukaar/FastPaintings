@@ -282,6 +282,7 @@ public class PaintingBlock extends WaterBlock implements EntityBlock {
                     }
                 }
 
+                level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
                 pe.requestModelReload();
 
                 entity.discard();
