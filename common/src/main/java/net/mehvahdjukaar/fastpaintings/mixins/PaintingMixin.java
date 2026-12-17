@@ -11,7 +11,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.decoration.painting.Painting;
 import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -29,12 +29,12 @@ public abstract class PaintingMixin extends Entity {
     }
 
     @WrapOperation(method = "dropItem", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/decoration/painting/Painting;spawnAtLocation(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/entity/item/ItemEntity;"))
-    public ItemEntity fastPaintings$betterDrop(Painting instance, ServerLevel level, ItemLike itemLike, Operation<ItemEntity> original) {
+            target = "Lnet/minecraft/world/entity/decoration/painting/Painting;spawnAtLocation(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"))
+    public ItemEntity fastPaintings$betterDrop(Painting instance, ServerLevel level, ItemStack stack, Operation<ItemEntity> original) {
         if (this.getType() == EntityTypes.PAINTING) {
-            return this.spawnAtLocation(level, PaintingBlock.getPaintingItem(getVariant(), true));
+            return original.call(instance, level, PaintingBlock.getPaintingItem(getVariant(), true));
         } else {
-            return original.call(instance, level, itemLike);
+            return original.call(instance, level, stack);
         }
     }
 }
